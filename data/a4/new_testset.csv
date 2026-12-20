@@ -1,0 +1,31 @@
+case_id,group,description,cohort_n,cohort_noshows,cohort_rate,ci95_low,ci95_high,reference,certainty,pc_eid,age,sex_male,lead_days,weekday,facility_id,prior_appts,prior_noshows,prior_noshow_rate,outcome_of_input
+NT-01,common,"Child 0-12, same-day booking, first visit",1034,27,0.0261,0.018,0.0377,no_call,clear,5755539,4,0,0,2,79,0,0,,attended
+NT-02,common,"Adult 31-60, same-day, returning, never missed",1354,36,0.0266,0.0193,0.0366,no_call,clear,5758661,45,1,0,2,11,2,0,0.0,attended
+NT-03,common,"Older adult 61+, same-day, first visit",644,10,0.0155,0.0085,0.0283,no_call,clear,5755491,69,0,0,2,49,0,0,,attended
+NT-04,common,"Young adult 13-30, same-day, first visit",1041,28,0.0269,0.0187,0.0386,no_call,clear,5755209,21,1,0,2,60,0,0,,attended
+NT-05,common,"Older adult 61+, 1-7 days ahead, returning, never missed",714,92,0.1289,0.1062,0.1554,no_call,clear,5745173,69,1,2,2,51,1,0,0.0,attended
+NT-06,common,"Adult 31-60, 1-7 days ahead, returning, never missed",1229,231,0.188,0.1671,0.2108,no_call,clear,5743900,48,1,3,3,44,1,0,0.0,no_show
+NT-07,common,"Older adult 61+, 8-30 days ahead, first visit",837,146,0.1744,0.1502,0.2016,no_call,clear,5696885,69,0,19,2,56,0,0,,attended
+NT-08,common,"Adult 31-60, 1-7 days ahead, first visit",1280,290,0.2266,0.2045,0.2503,no_call,clear,5741592,48,1,3,3,78,0,0,,attended
+NT-09,common,"Young adult 13-30, 8-30 days ahead, first visit",1010,351,0.3475,0.3188,0.3774,call,clear,5720553,22,0,19,1,64,0,0,,no_show
+NT-10,common,"Young adult 13-30, 31+ days ahead, first visit",481,196,0.4075,0.3645,0.452,call,clear,5633187,21,0,39,0,44,0,0,,no_show
+NT-11,common,"Adult 18-30, 15-30 days ahead, first visit",579,217,0.3748,0.3363,0.4149,call,clear,5677683,24,0,22,2,56,0,0,,attended
+NT-12,common,"Young adult 13-30, 8-30 days ahead, missed before",269,104,0.3866,0.3304,0.446,call,clear,5713377,22,0,15,3,34,2,1,0.5,no_show
+NT-13,common,"Young adult 13-30, 8-30 days ahead, returning, never missed",414,145,0.3502,0.3059,0.3974,call,clear,5730960,22,0,15,2,51,1,0,0.0,attended
+NT-14,common,"Adult 31-60, 15-30 days ahead, missed before",208,70,0.3365,0.2758,0.4032,call,borderline,5698253,45,0,21,0,10,2,1,0.5,attended
+NT-15,common,"Child 0-12, 8-30 days ahead, missed before",162,56,0.3457,0.2768,0.4217,call,borderline,5737318,6,1,13,1,26,2,1,0.5,no_show
+NT-16,rare,"Very old patient (90+), booked ahead",66,15,0.2273,0.1429,0.3417,no_call,borderline,5748581,91,0,2,3,40,0,0,,no_show
+NT-17,rare,"Baby under 1 year, 8+ days ahead",319,82,0.2571,0.2122,0.3077,no_call,borderline,5692562,0,1,26,1,45,0,0,,attended
+NT-18,rare,Returning patient booked 31+ days ahead (long lead with history),76,20,0.2632,0.1773,0.3718,no_call,borderline,5666338,31,0,33,1,10,1,0,0.0,attended
+NT-19,rare,"Small facility (<300 appointments in the dataset), booked ahead",371,98,0.2642,0.2219,0.3113,no_call,borderline,5734946,39,0,13,0,48,0,0,,attended
+NT-20,rare,"Small facility (<300 appointments), same-day",154,4,0.026,0.0101,0.0649,no_call,clear,5756270,38,0,0,2,4,1,0,0.0,attended
+NT-21,rare,"Frequent visitor (10+ earlier visits), same-day",461,58,0.1258,0.0986,0.1592,no_call,clear,5756701,35,1,0,2,61,31,1,0.03225806451612903,attended
+NT-22,rare,"Missed 3 or more earlier visits, booked ahead",216,76,0.3519,0.2913,0.4176,call,borderline,5745707,44,0,3,3,28,8,3,0.375,attended
+NT-23,rare,"Missed every earlier visit (2+ visits), booked ahead",166,54,0.3253,0.2587,0.3998,call,borderline,5742638,36,0,7,0,15,2,2,1.0,no_show
+NT-24,rare,"Male teenager 13-17, 8+ days ahead",189,68,0.3598,0.2948,0.4304,call,borderline,5686998,15,1,21,2,80,0,0,,no_show
+NT-25,rare,"Baby under 1 year, 1-7 days ahead",163,26,0.1595,0.1112,0.2235,no_call,clear,5744258,0,0,3,3,57,0,0,,attended
+NT-26,difficult,"Young adult 13-30 who missed 2+ visits, but booked same-day",146,53,0.363,0.2894,0.4436,call,borderline,5761416,15,0,0,2,14,4,2,0.5,no_show
+NT-27,difficult,"Older adult 61+ who missed 2+ visits, booked 1-7 days ahead",92,14,0.1522,0.0929,0.2394,no_call,clear,5755272,67,1,2,4,13,5,2,0.4,attended
+NT-28,difficult,"Adult 31-60 who missed 2+ visits, but booked same-day",225,12,0.0533,0.0308,0.0909,no_call,clear,5760147,40,0,0,2,9,9,2,0.2222222222222222,attended
+NT-29,difficult,"Frequent visitor (10+ visits) with a missed visit, 1-7 days ahead",141,29,0.2057,0.1472,0.2798,no_call,clear,5747768,56,0,4,4,77,12,2,0.16666666666666666,attended
+NT-30,difficult,"Child 0-12 who missed before, booked only 1-7 days ahead",196,61,0.3112,0.2506,0.3791,call,borderline,5746425,6,1,3,3,7,2,1,0.5,no_show
