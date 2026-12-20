@@ -1,0 +1,234 @@
+{
+  "versions": {
+    "V0": {
+      "runs": [
+        1
+      ],
+      "passed_per_run": {
+        "1": 22
+      },
+      "pass_rate_run1": 0.7333333333333333,
+      "by_group_run1": {
+        "common": {
+          "passed": 11,
+          "cases": 15
+        },
+        "rare": {
+          "passed": 9,
+          "cases": 10
+        },
+        "difficult": {
+          "passed": 2,
+          "cases": 5
+        }
+      },
+      "class_metrics_run1": {
+        "call": {
+          "tp": 6,
+          "predicted": 8,
+          "actual": 12,
+          "precision": 0.75,
+          "recall": 0.5
+        },
+        "no_call": {
+          "tp": 16,
+          "predicted": 22,
+          "actual": 18,
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888
+        }
+      },
+      "consistent_cases": 30,
+      "fallback_run1": null,
+      "fallback_all_runs": null,
+      "response_ms_run1": {
+        "median": 1.0375,
+        "slowest": 1.451
+      },
+      "response_ms_all_runs": {
+        "median": 1.0375,
+        "slowest": 1.451
+      },
+      "cost_per_1000_usd": {
+        "cpu_seconds": 1.0375,
+        "price_per_vcpu_hour": 0.05,
+        "usd": 1.4409722222222225e-05,
+        "api_cost": 0.0
+      }
+    },
+    "V1": {
+      "runs": [
+        1,
+        2,
+        3
+      ],
+      "passed_per_run": {
+        "1": 25,
+        "2": 25,
+        "3": 25
+      },
+      "pass_rate_run1": 0.8333333333333334,
+      "by_group_run1": {
+        "common": {
+          "passed": 15,
+          "cases": 15
+        },
+        "rare": {
+          "passed": 7,
+          "cases": 10
+        },
+        "difficult": {
+          "passed": 3,
+          "cases": 5
+        }
+      },
+      "class_metrics_run1": {
+        "call": {
+          "tp": 8,
+          "predicted": 9,
+          "actual": 12,
+          "precision": 0.8888888888888888,
+          "recall": 0.6666666666666666
+        },
+        "no_call": {
+          "tp": 17,
+          "predicted": 21,
+          "actual": 18,
+          "precision": 0.8095238095238095,
+          "recall": 0.9444444444444444
+        }
+      },
+      "consistent_cases": 30,
+      "fallback_run1": 0,
+      "fallback_all_runs": 0,
+      "response_ms_run1": {
+        "median": 3.8505000000000003,
+        "slowest": 6.695
+      },
+      "response_ms_all_runs": {
+        "median": 4.822,
+        "slowest": 7.833
+      },
+      "cost_per_1000_usd": {
+        "cpu_seconds": 3.8505000000000003,
+        "price_per_vcpu_hour": 0.05,
+        "usd": 5.3479166666666675e-05,
+        "api_cost": 0.0
+      }
+    },
+    "V2": {
+      "runs": [
+        1,
+        2,
+        3
+      ],
+      "passed_per_run": {
+        "1": 24,
+        "2": 24,
+        "3": 24
+      },
+      "pass_rate_run1": 0.8,
+      "by_group_run1": {
+        "common": {
+          "passed": 14,
+          "cases": 15
+        },
+        "rare": {
+          "passed": 6,
+          "cases": 10
+        },
+        "difficult": {
+          "passed": 4,
+          "cases": 5
+        }
+      },
+      "class_metrics_run1": {
+        "call": {
+          "tp": 11,
+          "predicted": 16,
+          "actual": 12,
+          "precision": 0.6875,
+          "recall": 0.9166666666666666
+        },
+        "no_call": {
+          "tp": 13,
+          "predicted": 14,
+          "actual": 18,
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222
+        }
+      },
+      "consistent_cases": 30,
+      "fallback_run1": 0,
+      "fallback_all_runs": 0,
+      "response_ms_run1": {
+        "median": 4.861000000000001,
+        "slowest": 19.591
+      },
+      "response_ms_all_runs": {
+        "median": 4.62,
+        "slowest": 19.591
+      },
+      "cost_per_1000_usd": {
+        "cpu_seconds": 4.861000000000001,
+        "price_per_vcpu_hour": 0.05,
+        "usd": 6.75138888888889e-05,
+        "api_cost": 0.0
+      }
+    }
+  },
+  "v2_vs_v0": {
+    "v2_pass_other_pass": 16,
+    "v2_pass_other_fail": 8,
+    "v2_fail_other_pass": 6,
+    "v2_fail_other_fail": 0,
+    "v2_pass_other_fail_cases": [
+      "NT-09",
+      "NT-10",
+      "NT-11",
+      "NT-13",
+      "NT-24",
+      "NT-27",
+      "NT-29",
+      "NT-30"
+    ],
+    "v2_fail_other_pass_cases": [
+      "NT-07",
+      "NT-16",
+      "NT-17",
+      "NT-18",
+      "NT-19",
+      "NT-26"
+    ],
+    "both_fail_cases": []
+  },
+  "v2_vs_v1": {
+    "v2_pass_other_pass": 21,
+    "v2_pass_other_fail": 3,
+    "v2_fail_other_pass": 4,
+    "v2_fail_other_fail": 2,
+    "v2_pass_other_fail_cases": [
+      "NT-22",
+      "NT-24",
+      "NT-30"
+    ],
+    "v2_fail_other_pass_cases": [
+      "NT-07",
+      "NT-16",
+      "NT-17",
+      "NT-19"
+    ],
+    "both_fail_cases": [
+      "NT-18",
+      "NT-26"
+    ]
+  },
+  "criteria_v2": {
+    "A1_pass_rate_ge_70": true,
+    "A2_no_loss_vs_v1": false,
+    "A3_call_recall_ge_60": "True",
+    "A4_consistency_100": true,
+    "A5_time_median_le_50_slowest_le_300": true,
+    "A6_no_fallback": true
+  }
+}

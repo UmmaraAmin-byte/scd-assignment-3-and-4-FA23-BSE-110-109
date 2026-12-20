@@ -1,0 +1,57 @@
+{
+  "gbt-v1": {
+    "high_threshold": 0.2955,
+    "high_share_validation": 0.21069953922565973,
+    "high_share_test": 0.16098298676748582,
+    "plateau_at_threshold_validation": 0.0,
+    "plateau_at_threshold_test": 0.0,
+    "distinct_scores_test": 77,
+    "test_recall_at_20": 0.36194182712003276,
+    "test_roc_auc": 0.7188822332795821,
+    "test_recall_at_20_missed_before_group": 0.38461538461538464,
+    "test_precision_of_high_band": 0.34241427900422733,
+    "test_recall_of_high_band": 0.29864809504301515
+  },
+  "gbt-v2": {
+    "high_threshold": 0.2924,
+    "high_share_validation": 0.3912393034528155,
+    "high_share_test": 0.3504725897920605,
+    "plateau_at_threshold_validation": 0.22039375261803604,
+    "plateau_at_threshold_test": 0.21319470699432894,
+    "distinct_scores_test": 84,
+    "test_recall_at_20": 0.35845964768537486,
+    "test_roc_auc": 0.7197985543013943,
+    "test_recall_at_20_missed_before_group": 0.41025641025641024,
+    "test_precision_of_high_band": 0.30949298813376486,
+    "test_recall_of_high_band": 0.5876689881196231
+  },
+  "rule": {
+    "test_recall_at_20": 0.2949610815239656,
+    "test_recall_at_20_missed_before_group": 0.9710144927536232,
+    "high_share_test": 0.06998109640831758
+  },
+  "seeds_test_recall_at_20": {
+    "v1_no_constraints": {
+      "values": [
+        0.36194182712003276,
+        0.36194182712003276,
+        0.36194182712003276,
+        0.36194182712003276,
+        0.36194182712003276
+      ],
+      "mean": 0.36194182712003276,
+      "sd": 0.0
+    },
+    "v2_monotonic": {
+      "values": [
+        0.35845964768537486,
+        0.35845964768537486,
+        0.35845964768537486,
+        0.35845964768537486,
+        0.35845964768537486
+      ],
+      "mean": 0.35845964768537486,
+      "sd": 0.0
+    }
+  }
+}
