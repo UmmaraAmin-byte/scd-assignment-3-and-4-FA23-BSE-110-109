@@ -1,0 +1,18 @@
+tests.a4.test_a4_monotonic::test_tc41_boundary_more_missed_visits_never_lower_the_score: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc42_default_constraints_are_the_two_history_features: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc42_invalid_constraint_configuration_is_rejected[constraints0-categorical]: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc42_invalid_constraint_configuration_is_rejected[constraints1-categorical]: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc42_invalid_constraint_configuration_is_rejected[constraints2--1, 0 or 1]: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc42_invalid_constraint_configuration_is_rejected[constraints3-unknown features]: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc43_malformed_ai_output_nan_score_is_blocked: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc43_wrong_ai_output_stale_model_version_is_blocked: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc44_ai_timeout_with_v2_registered_uses_the_rule: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc45_card_and_model_constraints_must_match: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc46_v1_model_without_constraint_field_still_loads: V1=- V2(first)=- V2(final)=passed
+tests.a4.test_a4_monotonic::test_tc47_first_visit_missing_rate_gives_a_valid_v2_score: V1=- V2(first)=- V2(final)=passed
+tests.integration.test_scoring_service::test_tc10_provider_swapped_by_configuration_only: V1=passed V2(first)=failed V2(final)=passed
+tests.system.test_ui_and_nonfunctional::test_tc15_complete_operation_through_the_ui: V1=passed V2(first)=failed V2(final)=passed
+tests.unit.test_ai_adapter::test_tc09_adapter_returns_standard_result: V1=passed V2(first)=failed V2(final)=passed
+V1: 107 tests {'passed': 107}
+V2 first: 107 tests {'passed': 104, 'failed': 3}
+V2 final: 119 tests {'passed': 119}

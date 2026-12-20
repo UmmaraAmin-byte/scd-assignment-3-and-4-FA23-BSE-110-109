@@ -1,0 +1,33 @@
+{
+  "tc26_distinct_outputs_in_10_runs": 1,
+  "tc27_sensitivity": {
+    "cases": 1000,
+    "median_abs_change": 0.0,
+    "p95_abs_change": 0.18451609413135472,
+    "max_abs_change": 0.32992090928137446,
+    "high_band_flips": 25,
+    "high_band_flip_rate": 0.025
+  },
+  "tc28_boundary_scores": {
+    "newborn": 0.0396,
+    "age_120": 0.1509,
+    "lead_365": 0.2924,
+    "unseen_facility": 0.2924,
+    "frequent_visitor": 0.0202,
+    "saturday": 0.2924
+  },
+  "tc31_latency": {
+    "requests": 1000,
+    "model_results": 1000,
+    "model_ms_median": 15.8,
+    "model_ms_p95": 17.65,
+    "model_ms_max": 25.94,
+    "end_to_end_ms_median": 17.383550999966246,
+    "end_to_end_ms_p95": 19.846164550074263
+  },
+  "tc32_concurrency": {
+    "threads": 20,
+    "errors": [],
+    "current_rows": 20
+  }
+}

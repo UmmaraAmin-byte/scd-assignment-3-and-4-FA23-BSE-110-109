@@ -58,10 +58,37 @@ Swap the AI provider without code changes (`NOSHOW_SCORER` in `.env`):
 `local` (in-process model), `http` (model service, start with
 `NOSHOW_SERVER_API_KEY=... python -m noshow_risk.ai.model_server` from `src/`), `mock`, or `rule`.
 
+## Assignment 4: improve and retest (tags a3-final and a4-final)
+
+V1 is the module at tag `a3-final` (model gbt-v1); V2 is the module at tag `a4-final` (model gbt-v2,
+monotonic constraints on prior_noshows and prior_noshow_rate). V0 is the points rule.
+
+```bash
+git worktree add ../v1 a3-final                          # V1 code next to this checkout
+python scripts/train_model.py --seed 42 --tag gbt-v1     # run inside ../v1 (or with a3-final checked out), then
+                                                         # copy ../v1/models/gbt-v1/model.joblib to models/gbt-v1/
+python scripts/train_model.py --seed 42 --tag gbt-v2     # V2 model (promoted by the NFR-02 gate)
+python scripts/build_sim_db.py --today 2016-06-01
+python scripts/a4_build_testset.py                       # data/a4/new_testset.csv (30 new cases)
+rm -f reports/a4/results.csv
+python scripts/a4_evaluate.py --version V0 --run 1
+for r in 1 2 3; do
+  python scripts/a4_evaluate.py --version V1 --run $r --src ../v1/src --model-dir models/gbt-v1
+  python scripts/a4_evaluate.py --version V2 --run $r --model-dir models/gbt-v2
+done
+python scripts/a4_summarize.py                           # reports/a4/summary.json
+python scripts/a4_extra_checks.py                        # reports/a4/extra_checks.json (whole test week)
+pytest                                                   # 119 tests (107 from A3 + TC-41..TC-47)
+```
+
+Both trainings are deterministic: gbt-v1 rebuilt on 20 Dec 2026 has the same SHA-256 as in Assignment 3.
+Pass rule and acceptance criteria: reports/a4/acceptance_criteria.md (committed before the runs).
+Tool prompt and raw output for the change: reports/a4/tool_log/.
+
 ## Tests, lint, coverage, evaluation
 
 ```bash
-pytest                                                  # 106 tests
+pytest                                                  # 119 tests
 pytest --cov --cov-branch --cov-report=term --junitxml=reports/junit.xml
 ruff check . && ruff format --check .
 radon cc src -s -a
