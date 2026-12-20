@@ -1,6 +1,6 @@
 {
-  "high_threshold": 0.2955,
-  "medium_threshold": 0.2527,
+  "high_threshold": 0.2924,
+  "medium_threshold": 0.2476,
   "review_margin": 0.01,
   "extra_reminder_hours": 24,
   "review_window_days": 7,

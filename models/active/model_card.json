@@ -1,8 +1,12 @@
 {
-  "version_tag": "gbt-v1",
+  "version_tag": "gbt-v2",
   "algorithm": "HistGradientBoostingClassifier",
   "params": {
     "seed": 42
+  },
+  "monotonic_constraints": {
+    "prior_noshows": 1,
+    "prior_noshow_rate": 1
   },
   "feature_schema_version": "1.0",
   "feature_names": [
@@ -15,18 +19,18 @@
     "prior_noshows",
     "prior_noshow_rate"
   ],
-  "trained_at": "2026-12-15T19:22:24",
+  "trained_at": "2026-12-20T20:28:01",
   "calibration_method": "isotonic (validation set)",
-  "file_uri": "models/gbt-v1/model.joblib",
-  "sha256": "6d16beb2e60902299ce77042c1c244139372bd537333a4bc19840b480c7fadcf",
+  "file_uri": "models/gbt-v2/model.joblib",
+  "sha256": "e6ae18c2ce4ed0d8d8e42ec245af27d9d2aafe41b768e1ba4f98df552d77f511",
   "metrics": {
     "validation_model": {
-      "recall_at_20": 0.3634108527131783,
-      "precision_at_20": 0.350688210652304,
-      "roc_auc": 0.7313949694601465,
-      "pr_auc": 0.33379494090195094,
-      "brier": 0.13918659932334662,
-      "ece": 1.8737214254910758e-17
+      "recall_at_20": 0.3683720930232558,
+      "precision_at_20": 0.35547576301615796,
+      "roc_auc": 0.7333185376278818,
+      "pr_auc": 0.3322936315486003,
+      "brier": 0.13907870907428285,
+      "ece": 5.4544497828810576e-18
     },
     "validation_rule": {
       "recall_at_20": 0.3032558139534884,
@@ -37,12 +41,12 @@
     "beats_rule": true
   },
   "suggested_thresholds": {
-    "high": 0.2955,
-    "medium": 0.2527
+    "high": 0.2924,
+    "medium": 0.2476
   },
   "training_dataset": {
-    "file_uri": "data/snapshots/train_gbt-v1.csv.gz",
-    "sha256": "4bec6cbc4c5090181a217982f3ab87228a7d26178a296b320ce2b56bdf59d476",
+    "file_uri": "data/snapshots/train_gbt-v2.csv.gz",
+    "sha256": "520924870a334e4257f19dc4c98c5147cb3320438054d5a416c4ec78133fac33",
     "row_count": 67360,
     "noshow_count": 14207,
     "period_start": "2016-04-29",
