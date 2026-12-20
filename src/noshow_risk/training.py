@@ -19,6 +19,8 @@ from noshow_risk.domain import FEATURE_NAMES
 from noshow_risk.rules.rule_scorer import score_points
 
 CATEGORICAL = [FEATURE_NAMES.index("weekday"), FEATURE_NAMES.index("facility_id")]
+# A4: domain knowledge - more missed visits must never lower the risk (A3 error type 3).
+MONOTONIC = {"prior_noshows": 1, "prior_noshow_rate": 1}
 HGB_PARAMS = {
     "max_iter": 300,
     "learning_rate": 0.05,
@@ -29,8 +31,27 @@ HGB_PARAMS = {
 }
 
 
-def make_hgb(seed: int) -> HistGradientBoostingClassifier:
-    return HistGradientBoostingClassifier(categorical_features=CATEGORICAL, random_state=seed, **HGB_PARAMS)
+def monotonic_cst(constraints: dict[str, int] | None = None) -> list[int]:
+    """Positional constraint list for scikit-learn (1 increasing, -1 decreasing, 0 none)."""
+    constraints = MONOTONIC if constraints is None else constraints
+    unknown = set(constraints) - set(FEATURE_NAMES)
+    if unknown:
+        raise ValueError(f"unknown features in monotonic constraints: {sorted(unknown)}")
+    cst = [int(constraints.get(name, 0)) for name in FEATURE_NAMES]
+    if any(v not in (-1, 0, 1) for v in cst):
+        raise ValueError("monotonic constraints must be -1, 0 or 1")
+    if any(cst[i] != 0 for i in CATEGORICAL):
+        raise ValueError("categorical features cannot have a monotonic constraint")
+    return cst
+
+
+def make_hgb(seed: int, constraints: dict[str, int] | None = None) -> HistGradientBoostingClassifier:
+    return HistGradientBoostingClassifier(
+        categorical_features=CATEGORICAL,
+        monotonic_cst=monotonic_cst(constraints),
+        random_state=seed,
+        **HGB_PARAMS,
+    )
 
 
 def make_logreg() -> object:
@@ -51,9 +72,16 @@ def matrix(features: pd.DataFrame, fill_rate: bool = False) -> np.ndarray:
     return x
 
 
-def train_bundle(train_x: pd.DataFrame, train_y: pd.Series, cal_x: pd.DataFrame, cal_y: pd.Series, seed: int) -> dict:
+def train_bundle(
+    train_x: pd.DataFrame,
+    train_y: pd.Series,
+    cal_x: pd.DataFrame,
+    cal_y: pd.Series,
+    seed: int,
+    constraints: dict[str, int] | None = None,
+) -> dict:
     """Gradient-boosted trees + isotonic calibration on a separate set + explainer."""
-    model = make_hgb(seed).fit(matrix(train_x), train_y.to_numpy())
+    model = make_hgb(seed, constraints).fit(matrix(train_x), train_y.to_numpy())
     raw_cal = model.predict_proba(matrix(cal_x))[:, 1]
     calibrator = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(raw_cal, cal_y.to_numpy())
     explainer = BucketExplainer.fit(train_x, train_y)

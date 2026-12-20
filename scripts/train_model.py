@@ -24,6 +24,7 @@ from noshow_risk.ai.gbt_scorer import sha256_of
 from noshow_risk.domain import FEATURE_NAMES, FEATURE_SCHEMA_VERSION
 from noshow_risk.rules.business_rules import data_ready
 from noshow_risk.training import (
+    MONOTONIC,
     choose_thresholds,
     predict_bundle,
     probability_metrics,
@@ -72,6 +73,7 @@ def main() -> int:
         "version_tag": args.tag,
         "algorithm": "HistGradientBoostingClassifier",
         "params": {"seed": args.seed},
+        "monotonic_constraints": dict(MONOTONIC),
         "feature_schema_version": FEATURE_SCHEMA_VERSION,
         "feature_names": list(FEATURE_NAMES),
         "trained_at": datetime.now().isoformat(timespec="seconds"),

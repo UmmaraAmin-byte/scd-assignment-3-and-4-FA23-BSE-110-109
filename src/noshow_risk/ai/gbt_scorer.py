@@ -43,6 +43,11 @@ class GradientBoostedScorer(RiskScorer):
             raise ModelIntegrityError("model was trained on a different feature list")
         bundle = joblib.load(model_path)
         self._model = bundle["model"]
+        expected = [int(self.card.get("monotonic_constraints", {}).get(n, 0)) for n in FEATURE_NAMES]
+        trained = getattr(self._model, "monotonic_cst", None)
+        trained = [0] * len(FEATURE_NAMES) if trained is None else [int(v) for v in trained]
+        if trained != expected:
+            raise ModelIntegrityError("model constraints do not match the model card")
         self._calibrator = bundle["calibrator"]
         self._explainer = bundle["explainer"]
 
