@@ -26,6 +26,10 @@ TODAY = date(2016, 6, 1)
 MODEL_DIR = ROOT / "models" / "active"
 RAW_CSV = ROOT / "data" / "raw" / "KaggleV2-May-2016.csv"
 SIM_DB = ROOT / "data" / "openemr_sim.sqlite"
+# A4: the active model's version tag is read from its card instead of being hard-coded,
+# so the suite also runs after a new model version (gbt-v2) is promoted.
+_CARD = MODEL_DIR / "model_card.json"
+ACTIVE_TAG = json.loads(_CARD.read_text(encoding="utf-8"))["version_tag"] if _CARD.exists() else "gbt-v1"
 POLICY = Policy(high_threshold=0.30, medium_threshold=0.25, review_margin=0.02)  # fixed test policy
 
 needs_model = pytest.mark.skipif(not (MODEL_DIR / "model.joblib").exists(), reason="run scripts/train_model.py")

@@ -12,7 +12,7 @@ from noshow_risk.ai.mock_scorer import MockScorer
 from noshow_risk.data.db import connect
 from noshow_risk.data.repositories import Repositories
 from noshow_risk.service.scoring_service import ScoringService
-from tests.conftest import ROOT, TODAY, needs_model, needs_sim_db
+from tests.conftest import ACTIVE_TAG, ROOT, TODAY, needs_model, needs_sim_db
 
 BOOK = {
     "pid": "3",
@@ -28,7 +28,7 @@ BOOK = {
 
 @needs_model
 def test_tc15_complete_operation_through_the_ui(client_factory, real_scorer):
-    client = client_factory(scorer_obj=real_scorer, model_tag="gbt-v1")
+    client = client_factory(scorer_obj=real_scorer, model_tag=ACTIVE_TAG)
     response = client.post("/book", data=BOOK, follow_redirects=True)
     page = response.get_data(as_text=True)
     assert response.status_code == 200 and "saved. Risk:" in page and "(model)" in page

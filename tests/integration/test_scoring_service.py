@@ -14,7 +14,7 @@ from noshow_risk.domain import FEATURE_SCHEMA_VERSION, Band, EventType, ScorerOu
 from noshow_risk.logging_setup import get_logger
 from noshow_risk.service.review_service import save_review
 from noshow_risk.service.scoring_service import ScoringService
-from tests.conftest import MODEL_DIR, POLICY, TODAY, needs_model, seed_db
+from tests.conftest import ACTIVE_TAG, MODEL_DIR, POLICY, TODAY, needs_model, seed_db
 
 
 def test_features_built_from_history_without_leakage(make_service, repos):
@@ -153,7 +153,7 @@ def test_ineligible_appointments_are_not_scored(make_service, repos, read_log):
 
 @needs_model
 def test_tc10_provider_swapped_by_configuration_only(tmp_path, executor, logger, real_scorer):
-    repos = seed_db(tmp_path / "swap.sqlite", model_tag="gbt-v1")
+    repos = seed_db(tmp_path / "swap.sqlite", model_tag=ACTIVE_TAG)
     server = make_server(GradientBoostedScorer(MODEL_DIR), api_key="test-key")
     serve_in_thread(server)
     url = f"http://127.0.0.1:{server.server_address[1]}/score"

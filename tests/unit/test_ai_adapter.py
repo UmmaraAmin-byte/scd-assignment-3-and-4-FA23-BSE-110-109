@@ -12,7 +12,7 @@ from noshow_risk.ai.interface import ModelIntegrityError, PrivacyBlocked, RiskSc
 from noshow_risk.ai.mock_scorer import MockScorer
 from noshow_risk.domain import FeatureVector, Reason, ScorerOutput
 from noshow_risk.validation.output_validator import InvalidOutput, check_output
-from tests.conftest import MODEL_DIR, app_settings, needs_model
+from tests.conftest import ACTIVE_TAG, MODEL_DIR, app_settings, needs_model
 
 FV = FeatureVector(
     7,
@@ -34,9 +34,9 @@ def test_tc09_adapter_returns_standard_result(real_scorer):
     out = real_scorer.score(FV)
     assert isinstance(real_scorer, RiskScorer)
     assert isinstance(out, ScorerOutput) and out.pc_eid == 7
-    assert 0.0 <= out.score <= 1.0 and out.model_version == "gbt-v1" and out.feature_schema_version == "1.0"
+    assert 0.0 <= out.score <= 1.0 and out.model_version == ACTIVE_TAG and out.feature_schema_version == "1.0"
     assert len(out.reasons) <= 3
-    check_output(out, 7, "gbt-v1", "1.0")
+    check_output(out, 7, ACTIVE_TAG, "1.0")
 
 
 @needs_model
